@@ -1,0 +1,22 @@
+tests/test_cases.cpp
+
+#include "Library.h"
+#include <cassert>
+
+int main() {
+    Library lib;
+    Book b1("1984", "George Orwell", "ISBN001");
+    User u1("Alice");
+
+    lib.addBook(b1);
+    lib.searchByTitle("1984");
+
+    u1.borrow(b1);
+    assert(b1.getStatus() == true);
+
+    u1.returnBook(b1);
+    assert(b1.getStatus() == false);
+
+    cout << "All tests passed!" << endl;
+    return 0;
+}
